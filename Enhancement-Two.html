@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Planner Enhancement Narrative</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 20px;
+            line-height: 1.7;
+            color: #333;
+        }
+        h1, h2 {
+            color: #234b73;
+        }
+        section {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <p><a href="index.html">Back to Portfolio</a></p>
+
+    <h1>Enhancement Two: Algorithms and Data Structures</h1>
+    <h2>CS-300: C++ Course Planner</h2>
+
+    <section>
+        <h2>Enhancement Narrative</h2>
+
+<p>CS 499: Computer Science Capstone</p>
+<p>Isaias L Alejandro</p>
+<p>Southern New Hampshire University</p>
+<p>4-2 Milestone Three: Enhancement Two: Algorithms and Data Structures</p>
+
+<p>
+The artifact I chose for this enhancement is my Course Planner application,
+which I originally created in CS-300: Data Structures and Algorithms.
+The program was written in C++ to help users look through a college course
+catalog. It reads course information from a CSV file, stores it in a hash
+table, and allows users to search for specific courses or view a list of
+courses in order. Each course includes its course number, title, and any
+prerequisites that are required.
+</p>
+
+<p>
+For my CS-499 capstone, I decided to revisit this project and make
+improvements to how it works and how easy it is to use. I chose the
+Course Planner for my ePortfolio because I felt it was a good example
+of the algorithms and data structures I learned throughout my degree.
+The original program used a hash table with separate chaining to store
+and search for courses, along with a sorting algorithm to organize them
+by course number.
+</p>
+
+<p>
+For this enhancement, I mainly focused on improving how the program
+handles course information and prerequisites. I updated the hash table
+so that if a course already exists, its information gets updated instead
+of creating a duplicate. I also improved the hash calculation and added
+a feature that checks whether all the required prerequisite courses
+are actually listed in the catalog.
+</p>
+
+<p>
+Another feature I added was circular prerequisite detection using graph
+traversal. This allows the program to catch situations where courses
+depend on each other in a loop. For example, if one course requires
+another course that eventually requires the first course, a student
+would not be able to complete those requirements normally.
+</p>
+
+<p>
+I also improved how the program reads CSV files by having it identify
+and skip records that are missing important information or are incorrectly
+formatted. Lastly, I changed the menu options to make them easier for
+students to understand without needing to know technical terms.
+These changes helped make the program more useful while also showing
+how algorithms and data structures can help solve problems beyond
+just storing and organizing information.
+</p>
+
+<p>
+This enhancement mainly supports the course outcome related to designing
+and evaluating computing solutions using algorithms and computer science
+practices. By improving the hash table, adding prerequisite validation,
+and implementing cycle detection, I was able to use different algorithms
+to solve problems within the same application.
+</p>
+
+<p>
+The project also connects to the outcome of using computing tools and
+techniques to create solutions that provide value. The new validation
+features help make the Course Planner more practical by identifying
+possible issues with course requirements. I believe the improvements
+I made still fit with my original plan from Module One, so I don't
+currently see a reason to change my outcome-coverage plan.
+However, I will continue making adjustments if needed based on
+instructor feedback before submitting my final ePortfolio.
+</p>
+
+<p>
+Going back to this project gave me a chance to better understand code
+I had written earlier in my degree. One thing I noticed was that I spent
+more time looking through the existing code and understanding how
+everything worked before making changes. When I originally completed
+the assignment, I was more focused on getting the program to work
+and meeting the assignment requirements.
+</p>
+
+<p>
+Throughout this enhancement, I gained a better understanding of how
+hash tables handle collisions, why duplicate records can cause problems,
+and how graph traversal can be used to check relationships between
+courses. The circular prerequisite detection was especially interesting
+because it required a different approach than simply searching for
+or sorting courses.
+</p>
+
+<p>
+One of the challenges I faced was making sure the new features worked
+without breaking anything that was already there. To help with this,
+I worked on the improvements one at a time and tested the program after
+making changes. I also created several CSV files to test different
+situations, including valid courses, missing prerequisites, circular
+dependencies, and incorrectly formatted records. This helped me confirm
+that the program could handle different types of input. I also ran into
+some issues setting up the C++ compiler and running the program through
+Visual Studio Code. Figuring those problems out gave me more experience
+with compiling programs and troubleshooting errors.
+</p>
+
+<p>
+Overall, working on this enhancement helped me see how much I have
+learned since I first created the Course Planner. It also reminded
+me how important it is to test your work, keep code organized, and
+think about the people who will actually be using the program.
+Instead of just adding more features, I wanted to make the Course
+Planner something that was more reliable, easier to understand,
+and more useful for students.
+</p>
+    </section>
+</body>
+</html>

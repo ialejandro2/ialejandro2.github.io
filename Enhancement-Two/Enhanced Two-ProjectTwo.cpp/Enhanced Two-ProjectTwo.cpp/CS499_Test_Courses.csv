@@ -1,0 +1,6 @@
+
+CSCI100,Introduction to Computer Science
+CSCI200,Data Structures,CSCI100
+CSCI300,Algorithms,CSCI200
+MATH201,Discrete Mathematics
+CSCI400,Advanced Algorithms,CSCI300,MATH201
