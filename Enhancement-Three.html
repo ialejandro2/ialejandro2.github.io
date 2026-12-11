@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Enhancement Narrative</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 20px;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        h1, h2 {
+            color: #234b73;
+        }
+
+        section {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <p><a href="index.html">Back to Portfolio</a></p>
+
+    <h1>Enhancement Three: Databases</h1>
+    <h2>CS-340: Grazioso Salvare Dashboard</h2>
+
+    <section>
+        <h2>Enhancement Narrative</h2>
+
+        <p>CS 499: Computer Science Capstone</p>
+        <p>Isaias L Alejandro</p>
+        <p>Southern New Hampshire University</p>
+        <p>5-2 Milestone Four: Enhancement Three: Databases</p>
+
+        <p>
+            For my third enhancement, I selected the Grazioso Salvare
+            animal shelter dashboard that I originally developed in
+            CS-340: Client/Server Development. The application uses
+            Python, MongoDB, and Dash to display animal shelter records
+            through an interactive dashboard. Users can view animal
+            information in a table, filter records, and display animal
+            locations on a map. I originally developed this project
+            while learning how to connect Python applications to
+            MongoDB databases.
+        </p>
+
+        <p>
+            I chose this artifact for my ePortfolio because it
+            demonstrates my experience with database development,
+            Python programming, and connecting a database to a user
+            interface. It also gave me an opportunity to revisit
+            an older project and improve how the application retrieves,
+            processes, and displays information.
+        </p>
+
+        <p>
+            One of my main improvements was updating the Python CRUD
+            module. I reorganized the database connection code,
+            added input validation and error handling, and replaced
+            hard-coded connection settings with environment variables.
+            These changes make the application easier to configure
+            and maintain while reducing the need to store sensitive
+            connection information directly in the source code.
+        </p>
+
+        <p>
+            Another major improvement involved database performance.
+            I added pagination to the read method so the application
+            can request a limited number of records instead of
+            retrieving the entire collection at once. I also added
+            MongoDB indexes to improve the efficiency of certain
+            database queries.
+        </p>
+
+        <p>
+            To evaluate these improvements, I created a performance
+            testing script using 1,000 fictional animal records.
+            During testing, an indexed query examined one document
+            and one index key, while a collection scan examined
+            1,002 documents. Although both operations reported
+            execution times of zero milliseconds, the results
+            demonstrated how indexing can reduce the number of
+            documents MongoDB needs to examine.
+        </p>
+
+        <p>
+            I also updated the dashboard to work with the revised
+            database module. The enhanced application retrieves
+            a limited set of records and displays them in a Dash
+            table with filtering, sorting, and pagination controls.
+            I improved the map functionality by adding checks for
+            missing location information and invalid selections.
+            These changes help prevent errors when the database
+            contains incomplete records.
+        </p>
+
+        <p>
+            This enhancement supported Course Outcomes 3, 4, and 5.
+            For Outcome 3, I evaluated the original database design
+            and considered how pagination and indexing could improve
+            query efficiency. For Outcome 4, I applied Python,
+            MongoDB, PyMongo, and Dash to improve an existing
+            application. For Outcome 5, I improved database
+            configuration, input validation, and error handling
+            to address potential security and reliability concerns.
+        </p>
+
+        <p>
+            One of the biggest challenges was getting the original
+            dashboard to run correctly in my local development
+            environment. I encountered issues with the original
+            JupyterDash configuration and eventually updated the
+            application to use Dash directly. I also had trouble
+            displaying map markers because some fictional test
+            records did not contain usable coordinates. Troubleshooting
+            these problems helped me understand the importance of
+            checking data before displaying it.
+        </p>
+
+        <p>
+            Overall, this enhancement helped me develop a better
+            understanding of database performance, application
+            reliability, and the relationship between backend
+            database operations and frontend functionality. Revisiting
+            the Grazioso Salvare dashboard allowed me to apply
+            techniques I learned throughout my computer science
+            program and improve the quality of an earlier project.
+        </p>
+    </section>
+</body>
+</html>
