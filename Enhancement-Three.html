@@ -3,136 +3,516 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Database Enhancement Narrative</title>
+
+    <title>Database Enhancement Narrative | Isaias Alejandro</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 900px;
-            margin: 60px auto;
-            padding: 20px;
-            line-height: 1.7;
-            color: #333;
+        * {
+            box-sizing: border-box;
         }
 
-        h1, h2 {
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.9;
+            letter-spacing: -0.01em;
+            background-color: #f8fafc;
+            color: #333;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode {
+            background-color: #0b1120;
+            color: #e6edf3;
+        }
+
+        /* Headings */
+        h1, h2, h3 {
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.025em;
+            line-height: 1.3;
             color: #234b73;
         }
 
-        section {
-            margin-top: 30px;
+        body.dark-mode h1,
+        body.dark-mode h2,
+        body.dark-mode h3 {
+            color: #79c0ff;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 35px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 22px;
+        }
+
+        /* Links */
+        a {
+            color: #234b73;
+            transition: color 0.2s ease;
+        }
+
+        body.dark-mode a {
+            color: #79c0ff;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #fbbf24;
+            outline-offset: 3px;
+        }
+
+        /* =========================================
+           NAVIGATION BAR
+        ========================================= */
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: #ffffff;
+            border-bottom: 1px solid #d0d7de;
+        }
+
+        body.dark-mode .site-header {
+            background-color: #161b22;
+            border-color: #30363d;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #234b73;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #326a9e;
+        }
+
+        body.dark-mode .nav-brand,
+        body.dark-mode .nav-links a {
+            color: #e6edf3;
+        }
+
+        body.dark-mode .nav-links a:hover {
+            color: #79c0ff;
+        }
+
+        /* =========================================
+           THEME TOGGLE BUTTON
+        ========================================= */
+
+        #theme-toggle {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            background-color: #234b73;
+            color: white;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        #theme-toggle:hover {
+            background-color: #326a9e;
+        }
+
+        body.dark-mode #theme-toggle {
+            background-color: #30363d;
+            color: #e6edf3;
+        }
+
+        /* =========================================
+           MAIN CONTENT
+        ========================================= */
+
+        main {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 50px 24px 80px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .page-subtitle {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-top: 0;
+            margin-bottom: 35px;
+        }
+
+        /* =========================================
+           NARRATIVE CARD
+        ========================================= */
+
+        .narrative-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 40px;
+        }
+
+        body.dark-mode .narrative-card {
+            background-color: #151e30;
+            border-color: #293548;
+        }
+
+        .narrative-card h2 {
+            margin-top: 0;
+        }
+
+        /* =========================================
+           ASSIGNMENT INFORMATION
+        ========================================= */
+
+        .assignment-info {
+            padding: 20px 24px;
+            margin-bottom: 35px;
+            border-left: 4px solid #326a9e;
+            background-color: #f1f5f9;
+            border-radius: 0 8px 8px 0;
+        }
+
+        body.dark-mode .assignment-info {
+            background-color: #1e293b;
+            border-left-color: #79c0ff;
+        }
+
+        .assignment-info p {
+            margin: 4px 0;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* =========================================
+           MOBILE LAYOUT
+        ========================================= */
+
+        @media (max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            main {
+                padding: 30px 16px 50px;
+            }
+
+            .narrative-card {
+                padding: 24px 20px;
+            }
+        }
+
+        /* Saved Dark Mode */
+        html.saved-dark-mode body {
+            background-color: #0b1120;
+            color: #e6edf3;
+        }
+
+        html.saved-dark-mode .site-header {
+            background-color: #161b22;
+            border-color: #30363d;
+        }
+
+        html.saved-dark-mode .narrative-card {
+            background-color: #151e30;
+            border-color: #293548;
+        }
+
+        html.saved-dark-mode .assignment-info {
+            background-color: #1e293b;
+            border-left-color: #79c0ff;
+        }
+
+        html.saved-dark-mode h1,
+        html.saved-dark-mode h2,
+        html.saved-dark-mode h3,
+        html.saved-dark-mode a {
+            color: #79c0ff;
+        }
+
+        html.saved-dark-mode .nav-brand,
+        html.saved-dark-mode .nav-links a {
+            color: #e6edf3;
         }
     </style>
+
+    <script>
+        try {
+            if (localStorage.getItem("theme") === "dark") {
+                document.documentElement.classList.add("saved-dark-mode");
+            }
+        } catch (error) {
+            console.log("Theme preference unavailable.");
+        }
+    </script>
 </head>
 
 <body>
-    <p><a href="index.html">Back to Portfolio</a></p>
 
-    <h1>Enhancement Three: Databases</h1>
-    <h2>CS-340: Grazioso Salvare Dashboard</h2>
+    <!-- Navigation Bar -->
+    <header class="site-header">
+        <nav class="navbar">
 
-    <section>
-        <h2>Enhancement Narrative</h2>
+            <a href="index.html" class="nav-brand">
+                Isaias Alejandro
+            </a>
 
-        <p>CS 499: Computer Science Capstone</p>
-        <p>Isaias L Alejandro</p>
-        <p>Southern New Hampshire University</p>
-        <p>5-2 Milestone Four: Enhancement Three: Databases</p>
+            <div class="nav-links">
 
-        <p>
-            For my third enhancement, I selected the Grazioso Salvare
-            animal shelter dashboard that I originally developed in
-            CS-340: Client/Server Development. The application uses
-            Python, MongoDB, and Dash to display animal shelter records
-            through an interactive dashboard. Users can view animal
-            information in a table, filter records, and display animal
-            locations on a map. I originally developed this project
-            while learning how to connect Python applications to
-            MongoDB databases.
-        </p>
+                <a href="index.html#self-assessment">
+                    Self-Assessment
+                </a>
 
-        <p>
-            I chose this artifact for my ePortfolio because it
-            demonstrates my experience with database development,
-            Python programming, and connecting a database to a user
-            interface. It also gave me an opportunity to revisit
-            an older project and improve how the application retrieves,
-            processes, and displays information.
-        </p>
+                <a href="index.html#code-review">
+                    Code Review
+                </a>
 
-        <p>
-            One of my main improvements was updating the Python CRUD
-            module. I reorganized the database connection code,
-            added input validation and error handling, and replaced
-            hard-coded connection settings with environment variables.
-            These changes make the application easier to configure
-            and maintain while reducing the need to store sensitive
-            connection information directly in the source code.
-        </p>
+                <a href="index.html#projects">
+                    Projects
+                </a>
 
-        <p>
-            Another major improvement involved database performance.
-            I added pagination to the read method so the application
-            can request a limited number of records instead of
-            retrieving the entire collection at once. I also added
-            MongoDB indexes to improve the efficiency of certain
-            database queries.
-        </p>
+                <button id="theme-toggle" type="button">
+                    Dark Mode
+                </button>
 
-        <p>
-            To evaluate these improvements, I created a performance
-            testing script using 1,000 fictional animal records.
-            During testing, an indexed query examined one document
-            and one index key, while a collection scan examined
-            1,002 documents. Although both operations reported
-            execution times of zero milliseconds, the results
-            demonstrated how indexing can reduce the number of
-            documents MongoDB needs to examine.
-        </p>
+            </div>
+        </nav>
+    </header>
 
-        <p>
-            I also updated the dashboard to work with the revised
-            database module. The enhanced application retrieves
-            a limited set of records and displays them in a Dash
-            table with filtering, sorting, and pagination controls.
-            I improved the map functionality by adding checks for
-            missing location information and invalid selections.
-            These changes help prevent errors when the database
-            contains incomplete records.
-        </p>
+    <!-- Main Content -->
+    <main>
 
-        <p>
-            This enhancement supported Course Outcomes 3, 4, and 5.
-            For Outcome 3, I evaluated the original database design
-            and considered how pagination and indexing could improve
-            query efficiency. For Outcome 4, I applied Python,
-            MongoDB, PyMongo, and Dash to improve an existing
-            application. For Outcome 5, I improved database
-            configuration, input validation, and error handling
-            to address potential security and reliability concerns.
-        </p>
+        <a href="index.html#projects" class="back-link">
+            &larr; Back to Projects
+        </a>
 
-        <p>
-            One of the biggest challenges was getting the original
-            dashboard to run correctly in my local development
-            environment. I encountered issues with the original
-            JupyterDash configuration and eventually updated the
-            application to use Dash directly. I also had trouble
-            displaying map markers because some fictional test
-            records did not contain usable coordinates. Troubleshooting
-            these problems helped me understand the importance of
-            checking data before displaying it.
-        </p>
+        <h1>Enhancement Three: Databases</h1>
 
-        <p>
-            Overall, this enhancement helped me develop a better
-            understanding of database performance, application
-            reliability, and the relationship between backend
-            database operations and frontend functionality. Revisiting
-            the Grazioso Salvare dashboard allowed me to apply
-            techniques I learned throughout my computer science
-            program and improve the quality of an earlier project.
-        </p>
-    </section>
+        <h2 class="page-subtitle">
+            CS-340: Grazioso Salvare Dashboard
+        </h2>
+
+        <section class="narrative-card">
+
+            <h2>Enhancement Narrative</h2>
+
+            <!-- Assignment Information -->
+            <div class="assignment-info">
+
+                <p>CS 499: Computer Science Capstone</p>
+                <p>Isaias L Alejandro</p>
+                <p>Southern New Hampshire University</p>
+                <p>5-2 Milestone Four: Enhancement Three: Databases</p>
+
+            </div>
+
+            <!-- Original Narrative -->
+
+            <p>
+                For my third enhancement, I selected the Grazioso Salvare
+                animal shelter dashboard that I originally developed in
+                CS-340: Client/Server Development. The application uses
+                Python, MongoDB, and Dash to display animal shelter records
+                through an interactive dashboard. Users can view animal
+                information in a table, filter records, and display animal
+                locations on a map. I originally developed this project
+                while learning how to connect Python applications to
+                MongoDB databases.
+            </p>
+
+            <p>
+                I chose this artifact for my ePortfolio because it
+                demonstrates my experience with database development,
+                Python programming, and connecting a database to a user
+                interface. It also gave me an opportunity to revisit
+                an older project and improve how the application retrieves,
+                processes, and displays information.
+            </p>
+
+            <p>
+                One of my main improvements was updating the Python CRUD
+                module. I reorganized the database connection code,
+                added input validation and error handling, and replaced
+                hard-coded connection settings with environment variables.
+                These changes make the application easier to configure
+                and maintain while reducing the need to store sensitive
+                connection information directly in the source code.
+            </p>
+
+            <p>
+                Another major improvement involved database performance.
+                I added pagination to the read method so the application
+                can request a limited number of records instead of
+                retrieving the entire collection at once. I also added
+                MongoDB indexes to improve the efficiency of certain
+                database queries.
+            </p>
+
+            <p>
+                To evaluate these improvements, I created a performance
+                testing script using 1,000 fictional animal records.
+                During testing, an indexed query examined one document
+                and one index key, while a collection scan examined
+                1,002 documents. Although both operations reported
+                execution times of zero milliseconds, the results
+                demonstrated how indexing can reduce the number of
+                documents MongoDB needs to examine.
+            </p>
+
+            <p>
+                I also updated the dashboard to work with the revised
+                database module. The enhanced application retrieves
+                a limited set of records and displays them in a Dash
+                table with filtering, sorting, and pagination controls.
+                I improved the map functionality by adding checks for
+                missing location information and invalid selections.
+                These changes help prevent errors when the database
+                contains incomplete records.
+            </p>
+
+            <p>
+                This enhancement supported Course Outcomes 3, 4, and 5.
+                For Outcome 3, I evaluated the original database design
+                and considered how pagination and indexing could improve
+                query efficiency. For Outcome 4, I applied Python,
+                MongoDB, PyMongo, and Dash to improve an existing
+                application. For Outcome 5, I improved database
+                configuration, input validation, and error handling
+                to address potential security and reliability concerns.
+            </p>
+
+            <p>
+                One of the biggest challenges was getting the original
+                dashboard to run correctly in my local development
+                environment. I encountered issues with the original
+                JupyterDash configuration and eventually updated the
+                application to use Dash directly. I also had trouble
+                displaying map markers because some fictional test
+                records did not contain usable coordinates. Troubleshooting
+                these problems helped me understand the importance of
+                checking data before displaying it.
+            </p>
+
+            <p>
+                Overall, this enhancement helped me develop a better
+                understanding of database performance, application
+                reliability, and the relationship between backend
+                database operations and frontend functionality. Revisiting
+                the Grazioso Salvare dashboard allowed me to apply
+                techniques I learned throughout my computer science
+                program and improve the quality of an earlier project.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Light/Dark Mode Script -->
+    <script>
+        const themeToggle = document.getElementById("theme-toggle");
+
+        function updateThemeButton() {
+            const darkMode = document.body.classList.contains("dark-mode");
+
+            themeToggle.textContent = darkMode
+                ? "Light Mode"
+                : "Dark Mode";
+        }
+
+        try {
+            if (localStorage.getItem("theme") === "dark") {
+                document.body.classList.add("dark-mode");
+            }
+        } catch (error) {
+            console.log("Theme preference unavailable.");
+        }
+
+        updateThemeButton();
+
+        themeToggle.addEventListener("click", function () {
+
+            document.body.classList.toggle("dark-mode");
+
+            document.documentElement.classList.toggle("saved-dark-mode");
+
+            try {
+                localStorage.setItem(
+                    "theme",
+                    document.body.classList.contains("dark-mode")
+                        ? "dark"
+                        : "light"
+                );
+            } catch (error) {
+                console.log("Unable to save theme preference.");
+            }
+
+            updateThemeButton();
+        });
+    </script>
+
 </body>
 </html>

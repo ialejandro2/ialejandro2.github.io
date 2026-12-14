@@ -1,54 +1,547 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Travlr Enhancement Narrative</title>
+    <title>Travlr Enhancement Narrative | Isaias Alejandro</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 900px;
-            margin: 60px auto;
-            padding: 20px;
-            line-height: 1.7;
-            color: #333;
+        * {
+            box-sizing: border-box;
         }
-        h1, h2 {
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.9;
+            letter-spacing: -0.01em;
+            background-color: #f8fafc;
+            color: #333;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode {
+            background-color: #0b1120;
+            color: #e6edf3;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.025em;
+            line-height: 1.3;
             color: #234b73;
         }
-        section {
-            margin-top: 30px;
+
+        body.dark-mode h1,
+        body.dark-mode h2,
+        body.dark-mode h3 {
+            color: #79c0ff;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 35px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 22px;
+        }
+
+        a {
+            color: #234b73;
+            transition: color 0.2s ease;
+        }
+
+        body.dark-mode a {
+            color: #79c0ff;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #fbbf24;
+            outline-offset: 3px;
+        }
+
+        /* Navigation Bar */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: #ffffff;
+            border-bottom: 1px solid #d0d7de;
+        }
+
+        body.dark-mode .site-header {
+            background-color: #161b22;
+            border-color: #30363d;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #234b73;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #326a9e;
+        }
+
+        body.dark-mode .nav-brand,
+        body.dark-mode .nav-links a {
+            color: #e6edf3;
+        }
+
+        body.dark-mode .nav-links a:hover {
+            color: #79c0ff;
+        }
+
+        /* Theme Toggle */
+        #theme-toggle {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            background-color: #234b73;
+            color: white;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        #theme-toggle:hover {
+            background-color: #326a9e;
+        }
+
+        body.dark-mode #theme-toggle {
+            background-color: #30363d;
+            color: #e6edf3;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 50px 24px 80px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .page-subtitle {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-top: 0;
+            margin-bottom: 35px;
+        }
+
+        /* Narrative Card */
+        .narrative-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 40px;
+        }
+
+        body.dark-mode .narrative-card {
+            background-color: #151e30;
+            border-color: #293548;
+        }
+
+        .narrative-card h2 {
+            margin-top: 0;
+        }
+
+        /* Assignment Information */
+        .assignment-info {
+            padding: 20px 24px;
+            margin-bottom: 35px;
+            border-left: 4px solid #326a9e;
+            background-color: #f1f5f9;
+            border-radius: 0 8px 8px 0;
+        }
+
+        body.dark-mode .assignment-info {
+            background-color: #1e293b;
+            border-left-color: #79c0ff;
+        }
+
+        .assignment-info p {
+            margin: 4px 0;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* Mobile Layout */
+        @media (max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            main {
+                padding: 30px 16px 50px;
+            }
+
+            .narrative-card {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+
+    <!-- Apply saved theme before the page is displayed -->
+    <script>
+        try {
+            if (localStorage.getItem("theme") === "dark") {
+                document.documentElement.classList.add("saved-dark-mode");
+            }
+        } catch (error) {
+            console.log("Theme preference unavailable.");
+        }
+    </script>
+
+    <style>
+        html.saved-dark-mode body {
+            background-color: #0b1120;
+            color: #e6edf3;
+        }
+
+        html.saved-dark-mode .site-header {
+            background-color: #161b22;
+            border-color: #30363d;
+        }
+
+        html.saved-dark-mode .narrative-card {
+            background-color: #151e30;
+            border-color: #293548;
+        }
+
+        html.saved-dark-mode .assignment-info {
+            background-color: #1e293b;
+            border-left-color: #79c0ff;
+        }
+
+        html.saved-dark-mode h1,
+        html.saved-dark-mode h2,
+        html.saved-dark-mode h3,
+        html.saved-dark-mode a {
+            color: #79c0ff;
+        }
+
+        html.saved-dark-mode .nav-brand,
+        html.saved-dark-mode .nav-links a {
+            color: #e6edf3;
         }
     </style>
 </head>
+
 <body>
-    <p><a href="index.html">Back to Portfolio</a></p>
 
-    <h1>Enhancement One: Software Design and Engineering</h1>
-    <h2>CS-465: Travlr Full Stack Application</h2>
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="nav-brand">Isaias Alejandro</a>
 
-    <section>
-        <h2>Enhancement Narrative</h2>
+            <div class="nav-links">
+                <a href="index.html#self-assessment">Self-Assessment</a>
+                <a href="index.html#code-review">Code Review</a>
+                <a href="index.html#projects">Projects</a>
+                <button id="theme-toggle" type="button">Dark Mode</button>
+            </div>
+        </nav>
+    </header>
 
-        <p>CS 499: Computer Science Capstone</p>
-<p>Isaias L Alejandro</p>
-<p>isaias.alejandro@snhu.edu</p>
-<p>Southern New Hampshire University</p>
-<p>3-2 Milestone Two: Enhancement One: Software Design and Engineering</p>
-<p>For my first enhancement, I selected the Travlr application that I developed in CS-465 Full Stack Development. Travlr is a full-stack travel application that allows customers to view available trips and administrators to manage trip information. It uses Node.js, Express, Angular, and MongoDB, with Mongoose connecting the backend to the database. The project includes a customer-facing website, an Angular administration interface, and an Express API. I selected Travlr because it was one of the more complete applications I developed during my computer science program.</p>
-<p>I chose to include Travlr in my ePortfolio because it demonstrates several software development skills, including full-stack development, API design, database integration, and authentication. It also gave me an opportunity to revisit an older project and focus on improving its design and security rather than just making sure it worked.</p>
-<p>During my initial code review, I found several areas that needed improvement. One of the biggest issues was the JWT authentication middleware, which allowed requests to continue before token verification was completed. I fixed this issue and added role-based authorization so that only administrators could create or update trips. I also improved input validation and error handling in the Express API. The original controllers relied mostly on database validation and didn&#39;t always return helpful error messages. I added checks for incoming trip information, clearer HTTP responses, and better error handling. I also updated the functionality so individual trip fields could be changed without replacing the entire record.</p>
-<p>On the Angular side, I added route guards to prevent users who aren&#39;t logged in from accessing the Add Trip and Edit Trip pages. I also fixed compatibility issues between Angular and the updated API, including how trip information and dates appeared in the editing form. Overall, these changes made the application more secure and reliable while improving its functionality.</p>
-<p>In my Module One enhancement plan and code review, I identified Course Outcomes 3, 4, and 5 as my main goals. I believe I made progress toward all three, especially Outcomes 4 and 5. For Outcome 3, I reviewed the existing application and made design decisions to improve its reliability. This required considering how changes to the API controllers would affect database operations and the Angular frontend.</p>
-<p>For Outcome 4, I used several development tools and techniques, including Express middleware, Mongoose, Angular services and route guards, Git, and PowerShell for API testing. Outcome 5 was another major focus because many of my improvements involved security. I addressed weaknesses in JWT verification, added administrator authorization, and improved input validation. I also learned that protecting frontend pages is helpful, but the backend still needs to enforce access permissions. I don&#39;t currently plan to change my outcome-coverage plan, since my remaining artifacts will focus more on algorithms and database development.</p>
-<p>One of the biggest things I learned from this enhancement was how to review an existing application with more attention to security and software quality. When I originally worked on Travlr, I was mostly focused on getting everything connected and meeting the assignment requirements. Going back to the project helped me realize that an application can work correctly from a user&#39;s perspective while still having problems behind the scenes.</p>
-<p>The authentication improvements were especially helpful for understanding how JWT verification works, why middleware execution order matters, and the difference between authentication and authorization. I also gained a better understanding of how the frontend and backend work together to protect application functionality.</p>
-<p>One challenge was updating the Express API without causing problems in Angular. Changing how individual trips were returned required adjustments to the Angular service and editing component. I also ran into an issue where the trip&#39;s start date wasn&#39;t displaying correctly. Fixing these problems helped me better understand how changes in one part of an application can affect another.</p>
-<p>Testing was also an important part of the process. I used PowerShell to test API requests with missing authentication, invalid information, nonexistent trips, and valid administrator credentials. I also created a temporary trip to test adding and updating records, verified that the changes were saved, and deleted the test trip afterward. This helped me feel more confident that the improvements actually worked instead of relying only on successful compilation.</p>
-<p>Overall, this enhancement gave me more experience reviewing older code, identifying problems, and making improvements one step at a time. It also reinforced the importance of testing and using Git to track changes. I feel that the enhanced Travlr application better represents my current understanding of software design, full-stack development, and secure coding practices compared to the original version.</p>
+    <main>
 
+        <a href="index.html#projects" class="back-link">
+            &larr; Back to Projects
+        </a>
 
-    </section>
+        <h1>Enhancement One: Software Design and Engineering</h1>
+
+        <h2 class="page-subtitle">
+            CS-465: Travlr Full Stack Application
+        </h2>
+
+        <section class="narrative-card">
+
+            <h2>Enhancement Narrative</h2>
+
+            <div class="assignment-info">
+                <p>CS 499: Computer Science Capstone</p>
+                <p>Isaias L Alejandro</p>
+                <p>isaias.alejandro@snhu.edu</p>
+                <p>Southern New Hampshire University</p>
+                <p>3-2 Milestone Two: Enhancement One: Software Design and Engineering</p>
+            </div>
+
+            <p>
+
+                For my first enhancement, I selected the Travlr application that I developed in CS-465
+
+                Full Stack Development. Travlr is a full-stack travel application that allows customers
+
+                to view available trips and administrators to manage trip information. It uses Node.js,
+
+                Express, Angular, and MongoDB, with Mongoose connecting the backend to the database. The
+
+                project includes a customer-facing website, an Angular administration interface, and an
+
+                Express API. I selected Travlr because it was one of the more complete applications I
+
+                developed during my computer science program.
+
+            </p>
+
+            <p>
+
+                I chose to include Travlr in my ePortfolio because it demonstrates several software
+
+                development skills, including full-stack development, API design, database integration,
+
+                and authentication. It also gave me an opportunity to revisit an older project and focus
+
+                on improving its design and security rather than just making sure it worked.
+
+            </p>
+
+            <p>
+
+                During my initial code review, I found several areas that needed improvement. One of the
+
+                biggest issues was the JWT authentication middleware, which allowed requests to continue
+
+                before token verification was completed. I fixed this issue and added role-based
+
+                authorization so that only administrators could create or update trips. I also improved
+
+                input validation and error handling in the Express API. The original controllers relied
+
+                mostly on database validation and didn't always return helpful error messages. I added
+
+                checks for incoming trip information, clearer HTTP responses, and better error handling.
+
+                I also updated the functionality so individual trip fields could be changed without
+
+                replacing the entire record.
+
+            </p>
+
+            <p>
+
+                On the Angular side, I added route guards to prevent users who aren't logged in from
+
+                accessing the Add Trip and Edit Trip pages. I also fixed compatibility issues between
+
+                Angular and the updated API, including how trip information and dates appeared in the
+
+                editing form. Overall, these changes made the application more secure and reliable while
+
+                improving its functionality.
+
+            </p>
+
+            <p>
+
+                In my Module One enhancement plan and code review, I identified Course Outcomes 3, 4,
+
+                and 5 as my main goals. I believe I made progress toward all three, especially Outcomes
+
+                4 and 5. For Outcome 3, I reviewed the existing application and made design decisions to
+
+                improve its reliability. This required considering how changes to the API controllers
+
+                would affect database operations and the Angular frontend.
+
+            </p>
+
+            <p>
+
+                For Outcome 4, I used several development tools and techniques, including Express
+
+                middleware, Mongoose, Angular services and route guards, Git, and PowerShell for API
+
+                testing. Outcome 5 was another major focus because many of my improvements involved
+
+                security. I addressed weaknesses in JWT verification, added administrator authorization,
+
+                and improved input validation. I also learned that protecting frontend pages is helpful,
+
+                but the backend still needs to enforce access permissions. I don't currently plan to
+
+                change my outcome-coverage plan, since my remaining artifacts will focus more on
+
+                algorithms and database development.
+
+            </p>
+
+            <p>
+
+                One of the biggest things I learned from this enhancement was how to review an existing
+
+                application with more attention to security and software quality. When I originally
+
+                worked on Travlr, I was mostly focused on getting everything connected and meeting the
+
+                assignment requirements. Going back to the project helped me realize that an application
+
+                can work correctly from a user's perspective while still having problems behind the
+
+                scenes.
+
+            </p>
+
+            <p>
+
+                The authentication improvements were especially helpful for understanding how JWT
+
+                verification works, why middleware execution order matters, and the difference between
+
+                authentication and authorization. I also gained a better understanding of how the
+
+                frontend and backend work together to protect application functionality.
+
+            </p>
+
+            <p>
+
+                One challenge was updating the Express API without causing problems in Angular. Changing
+
+                how individual trips were returned required adjustments to the Angular service and
+
+                editing component. I also ran into an issue where the trip's start date wasn't
+
+                displaying correctly. Fixing these problems helped me better understand how changes in
+
+                one part of an application can affect another.
+
+            </p>
+
+            <p>
+
+                Testing was also an important part of the process. I used PowerShell to test API
+
+                requests with missing authentication, invalid information, nonexistent trips, and valid
+
+                administrator credentials. I also created a temporary trip to test adding and updating
+
+                records, verified that the changes were saved, and deleted the test trip afterward. This
+
+                helped me feel more confident that the improvements actually worked instead of relying
+
+                only on successful compilation.
+
+            </p>
+
+            <p>
+
+                Overall, this enhancement gave me more experience reviewing older code, identifying
+
+                problems, and making improvements one step at a time. It also reinforced the importance
+
+                of testing and using Git to track changes. I feel that the enhanced Travlr application
+
+                better represents my current understanding of software design, full-stack development,
+
+                and secure coding practices compared to the original version.
+
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Theme Toggle -->
+    <script>
+        const themeToggle = document.getElementById("theme-toggle");
+
+        function updateThemeButton() {
+            const darkMode = document.body.classList.contains("dark-mode");
+            themeToggle.textContent = darkMode ? "Light Mode" : "Dark Mode";
+        }
+
+        try {
+            if (localStorage.getItem("theme") === "dark") {
+                document.body.classList.add("dark-mode");
+            }
+        } catch (error) {
+            console.log("Theme preference unavailable.");
+        }
+
+        updateThemeButton();
+
+        themeToggle.addEventListener("click", function () {
+            document.body.classList.toggle("dark-mode");
+            document.documentElement.classList.toggle("saved-dark-mode");
+
+            try {
+                localStorage.setItem(
+                    "theme",
+                    document.body.classList.contains("dark-mode") ? "dark" : "light"
+                );
+            } catch (error) {
+                console.log("Unable to save theme preference.");
+            }
+
+            updateThemeButton();
+        });
+    </script>
+
 </body>
 </html>
