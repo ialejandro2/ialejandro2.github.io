@@ -5,27 +5,430 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Computer Science ePortfolio</title>
+
+        <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    
+    
     <style>
         body {
-            font-family: Arial, sans-serif;
-            max-width: 900px;
-            margin: 60px auto;
-            padding: 20px;
-            line-height: 1.6;
+            font-family: 'Inter', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
             color: #333;
         }
+
         h1, h2 {
             color: #234b73;
         }
+
         .project {
             background: #f4f6f8;
             padding: 15px;
             margin-bottom: 15px;
             border-radius: 8px;
         }
+
+        /* Light Mode Background */
+        body {
+            background-color: #ffffff;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Dark Mode Background and Text */
+        body.dark-mode {
+            background-color: #0d1117;
+            color: #e6edf3;
+        }
+
+        /* Dark Mode Headings */
+        body.dark-mode h1,
+        body.dark-mode h2,
+        body.dark-mode h3 {
+            color: #79c0ff;
+        }
+
+        /* Dark Mode Project Cards */
+        body.dark-mode .project {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+        }
+
+        /* Dark Mode Links */
+        body.dark-mode a {
+            color: #58a6ff;
+        }
+
+        /* Theme Toggle Button */
+        #theme-toggle {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            background-color: #234b73;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        /* Button Hover Effect */
+        #theme-toggle:hover {
+            background-color: #326a9e;
+        }
+
+        /* Dark Mode Button */
+        body.dark-mode #theme-toggle {
+            background-color: #30363d;
+            color: #e6edf3;
+        }
+
+                /* Navigation Bar */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: #ffffff;
+            border-bottom: 1px solid #d0d7de;
+            margin-bottom: 10px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 15px 20px;
+        }
+
+        .nav-brand {
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #234b73;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #326a9e;
+        }
+
+        /* Position the theme button inside the navigation bar */
+        #theme-toggle {
+            margin-bottom: 0;
+        }
+
+        /* Dark Mode Navigation */
+        body.dark-mode .site-header {
+            background-color: #161b22;
+            border-bottom: 1px solid #30363d;
+        }
+
+        body.dark-mode .nav-brand,
+        body.dark-mode .nav-links a {
+            color: #e6edf3;
+        }
+
+        body.dark-mode .nav-links a:hover {
+            color: #79c0ff;
+        }
+
+        /* Smooth navigation between sections */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section {
+            scroll-margin-top: 100px;
+        }
+
+        /* Mobile Layout */
+        @media (max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 24px 60px;
+        }
+
+        /* =========================================
+        PROFESSIONAL TYPOGRAPHY
+        ========================================= */
+
+        /* Main Website Font */
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            letter-spacing: -0.01em;
+        }
+
+        /* Headings */
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.025em;
+        }
+
+        /* Main Portfolio Title */
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        /* Section Headings */
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-top: 50px;
+            margin-bottom: 24px;
+        }
+
+        /* Project Titles */
+        .project h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* Navigation Brand */
+        .nav-brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* Navigation Links */
+        .nav-links a {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Paragraph Spacing */
+        p {
+            margin-bottom: 20px;
+        }
+
+        /* Professional Self-Assessment */
+        #self-assessment {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        #self-assessment p {
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 24px;
+        }
+
+        /* Project Card Text */
+        .project p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Better Button Typography */
+        button {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        /* =========================================
+        VISUAL IMPROVEMENTS
+        ======================================== */
+
+        /* Light Mode */
+        body {
+            background-color: #f8fafc;
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            background-color: #0b1120;
+        }
+
+        /* Project Cards */
+        .project {
+            border-radius: 16px;
+            padding: 28px;
+            transition: transform 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
+
+        /* Light Mode Cards */
+        body:not(.dark-mode) .project {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Dark Mode Cards */
+        body.dark-mode .project {
+            background-color: #151e30;
+            border: 1px solid #293548;
+        }
+
+        /* Card Hover */
+        .project:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Better Section Spacing */
+        section {
+            margin-bottom: 65px;
+        }
+
+        /* Better Link Appearance */
+        a {
+            transition: color 0.2s ease;
+        }
+
+        /* Accessibility: visible keyboard focus */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #fbbf24;
+            outline-offset: 3px;
+        }
+
+        /* =========================================
+        CAPSTONE PROJECT GRID
+        ========================================= */
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        /* Make cards fill their grid cells */
+        .project-grid .project {
+            margin-bottom: 0;
+            min-width: 0;
+        }
+
+        /* Tablet Layout */
+        @media (max-width: 1000px) {
+            .project-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* Mobile Layout */
+        @media (max-width: 650px) {
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Project Link Buttons */
+        .project a {
+            display: block;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background-color: #e8f1fc;
+            color: #234b73;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            border: 1px solid #c5d9f0;
+            transition: background-color 0.2s ease,
+                        transform 0.2s ease;
+        }
+
+        /* Light Mode Hover */
+        .project a:hover {
+            background-color: #d5e7fa;
+            transform: translateY(-2px);
+        }
+
+        /* Dark Mode Buttons */
+        body.dark-mode .project a {
+            background-color: #233654;
+            color: #93c5fd;
+            border-color: #37547a;
+        }
+
+        /* Dark Mode Hover */
+        body.dark-mode .project a:hover {
+            background-color: #304c73;
+        }
+
+        /* Align Buttons Toward Bottom of Cards */
+        .project {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project p:has(a) {
+            margin-top: 6px;
+            margin-bottom: 6px;
+        }
+
+        .project p:has(a) {
+            margin-top: 6px;
+            margin-bottom: 6px;
+        }
+
+        .project p:has(a):nth-last-child(3) {
+            margin-top: auto;
+        }
+
     </style>
 </head>
 <body>
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a href="#top" class="nav-brand">
+                Isaias Alejandro
+            </a>
+
+            <div class="nav-links">
+                <a href="#self-assessment">Self-Assessment</a>
+                <a href="#code-review">Code Review</a>
+                <a href="#projects">Projects</a>
+
+                <button id="theme-toggle" type="button">
+                    Dark Mode
+                </button>
+            </div>
+
+        </nav>
+    </header>
+
+<main id="top">
+
     <h1>Computer Science ePortfolio</h1>
     <p>
         Welcome to my professional ePortfolio. I am completing
@@ -67,7 +470,7 @@
     </p>
 
     <p>
-        Overall, my experience at Southern New Hampshire University has provided me with a foundation in computer science and a better understanding of the responsibilities involved in software development. While I still have more to learn and improve, I am more confident in my ability to approach technical challenges, research solutions, and apply what I have learned. I look forward to continuing my education independently, especially in areas such as embedded programming, hardware integration, and semiconductor technology. This ePortfolio represents both the skills I have developed throughout my degree and my continued commitment to growing in the computer science field.
+        Overall, my experience at Southern New Hampshire University has provided me with a foundation in computer science and a better understanding of the responsibilities involved in software development. While I still have more to learn and improve, I am more confident in my ability to approach technical challenges, research solutions, and apply what I have learned. I look forward to continuing my education independently, especially in areas such as embedded programming, hardware integration, and semiconductor technology. This ePortfolio represents both the skills I have developed throughout my degree and my continued commitment to growing in the computer science field. Together, these enhancements demonstrate how software engineering, algorithms, database development, and security contribute to creating reliable applications. They also reflect my progression from focusing primarily on functionality to evaluating efficiency, maintainability, and security.
     </p>
 </section>
 
@@ -102,10 +505,12 @@
 </section>
 
 
+<section id="projects">
     <h2>Capstone Projects</h2>
 
-   
-    <div class="project">
+    <div class="project-grid">
+
+        <div class="project">
         <h3>Enhancement One: Software Design and Engineering</h3>
 
         <p><strong>CS-465: Travlr Full Stack Application</strong></p>
@@ -136,8 +541,8 @@
 
 
     <div class="project">
-        <h3>Algorithms and Data Structures</h3>
-        <p>CS-300: C++ Course Planner</p>
+        <h3>Enhancement Two: Algorithms and Data Structures</h3>
+        <p><strong>CS-300: C++ Course Planner</strong></p>
 
         <p>
             This project demonstrates improvements to a C++ course planning
@@ -146,13 +551,15 @@
         </p>
 
         <p>
-            <a href="Enhancement-Two/ProjectTwo.cpp">
+            <a href="https://github.com/ialejandro2/ialejandro2.github.io/blob/main/Enhancement-Two/Original/ProjectTwo.cpp"
+                target="_blank" rel="noopener noreferrer">
                 View Original Code
             </a>
         </p>
 
         <p>
-            <a href="Enhancement-Two/Enhanced Two-ProjectTwo.cpp/Enhanced Two-ProjectTwo.cpp/ProjectTwo.cpp">
+            <a href="https://github.com/ialejandro2/ialejandro2.github.io/blob/main/Enhancement-Two/Enhanced/ProjectTwo.cpp"
+                target="_blank" rel="noopener noreferrer">
                 View Enhanced Code
             </a>
         </p>
@@ -178,13 +585,15 @@
         </p>
 
         <p>
-            <a href="Enhancement-Three/Old%20Source%20Code/ModuleSixMilestone.ipynb">
+            <a href="https://github.com/ialejandro2/ialejandro2.github.io/blob/main/Enhancement-Three/Old%20Source%20Code/ModuleSixMilestone.ipynb"
+                target="_blank" rel="noopener noreferrer">
                 View Original Code
             </a>
         </p>
 
         <p>
-            <a href="Enhancement-Three/New%20Enhanced%20Code/Animal_Shelter_Database_Dashboard.ipynb">
+            <a href="https://github.com/ialejandro2/ialejandro2.github.io/blob/main/Enhancement-Three/New%20Enhanced%20Code/Animal_Shelter_Database_Dashboard.ipynb"
+                target="_blank" rel="noopener noreferrer">
                 View Enhanced Code
             </a>
         </p>
@@ -194,7 +603,12 @@
                 View Enhancement Narrative
             </a>
         </p>
-</div>
+
+    </div> <!-- Closes Enhancement Three card -->
+
+    </div> <!-- Closes project-grid container -->
+
+</section>
 
     <h2>Contact and Projects</h2>
     <p>
@@ -202,5 +616,41 @@
             View My GitHub Profile
         </a>
     </p>
+
+    <script>
+    // Find the theme toggle button
+    const themeToggle = document.getElementById("theme-toggle");
+
+    // Check if the visitor previously selected a theme
+    const savedTheme = localStorage.getItem("portfolio-theme");
+
+    // Restore dark mode if it was previously selected
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+        themeToggle.textContent = "Light Mode";
+    }
+
+    // Listen for clicks on the button
+    themeToggle.addEventListener("click", function () {
+
+        // Add or remove the dark-mode class
+        document.body.classList.toggle("dark-mode");
+
+        // Check whether dark mode is active
+        const isDarkMode = document.body.classList.contains("dark-mode");
+
+        if (isDarkMode) {
+            // Dark mode is active
+            themeToggle.textContent = "Light Mode";
+            localStorage.setItem("portfolio-theme", "dark");
+        } else {
+            // Light mode is active
+            themeToggle.textContent = "Dark Mode";
+            localStorage.setItem("portfolio-theme", "light");
+        }
+
+    });
+</script>
+
 </body>
 </html>
